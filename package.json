@@ -1,6 +1,6 @@
 {
   "name": "kung-foodoc",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "A Bootstrap 5 and Handlebars based JSDoc 4 template.",
   "license": "GPL-3.0",
   "author": "hpavanatti",
@@ -44,9 +44,9 @@
   },
   "dependencies": {
     "cheerio": "1.2.0",
-    "dayjs": "1.11.21",
+    "dayjs": "1.11.22",
     "glob": "13.0.6",
-    "grunt": "1.6.2",
+    "grunt": "1.6.3",
     "grunt-contrib-clean": "2.0.1",
     "grunt-contrib-copy": "1.0.0",
     "grunt-contrib-cssmin": "5.0.0",
@@ -55,14 +55,12 @@
     "handlebars-layouts": "3.1.4",
     "jsdoc": "4.0.5",
     "lunr": "2.3.9",
-    "sanitize-html": "2.17.5"
+    "sanitize-html": "2.17.7"
   },
   "devDependencies": {
-    "@babel/eslint-parser": "7.29.7",
-    "@babel/preset-env": "7.29.7",
     "bootstrap": "5.3.8",
     "clipboard": "2.0.11",
-    "eslint": "9.39.4",
+    "eslint": "9.39.5",
     "grunt-contrib-handlebars": "3.0.0",
     "jquery": "4.0.0",
     "neostandard": "0.13.0",

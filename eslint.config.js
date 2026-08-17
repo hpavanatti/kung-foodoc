@@ -15,13 +15,6 @@ module.exports = [
   ...neostandard(),
   {
     languageOptions: {
-      parser: require('@babel/eslint-parser'),
-      parserOptions: {
-        requireConfigFile: false,
-        babelOptions: {
-          presets: ['@babel/preset-env']
-        }
-      },
       globals: {
         env: 'readonly'
       }
