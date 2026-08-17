@@ -3,8 +3,6 @@ const neostandard = require('neostandard')
 module.exports = [
   {
     ignores: [
-      'dist/**',
-      'node_modules/**',
       'examples/**',
       'template/**',
       'src/static/**',
@@ -14,11 +12,6 @@ module.exports = [
   },
   ...neostandard(),
   {
-    languageOptions: {
-      globals: {
-        env: 'readonly'
-      }
-    },
     rules: {
       'no-console': 'off',
       'space-before-function-paren': 'off'

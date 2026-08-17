@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-`kung-foodoc` is a JSDoc 4 template (Bootstrap 5 + Handlebars), a fork of [steveush/foodoc](https://github.com/steveush/foodoc). It is not an application: JSDoc loads `template/publish.js` and calls `exports.publish()` after parsing the user's source files. The npm package ships only `template/` and `README.md`.
+`kung-foodoc` is a JSDoc 4 template (Bootstrap 5 + Handlebars), a fork of [steveush/foodoc](https://github.com/steveush/foodoc). It is not an application: JSDoc loads `template/publish.js` and calls `exports.publish()` after parsing the user's source files. The `files` field limits the npm package to `template/` (plus the `README.md`, `LICENSE` and `package.json` npm always includes).
 
 Package manager is bun (`bun.lock` is the committed lockfile).
 
@@ -14,13 +14,15 @@ Package manager is bun (`bun.lock` is the committed lockfile).
 bun run build            # grunt template: rebuilds template/ from src/
 bun run lint             # eslint . (neostandard)
 bun run lint:fix
-bun run examples         # grunt all: rebuild template/ + regenerate every examples/ target
+bun run examples         # grunt all: see the warning below before running this
 bun run examples:default # single target; also :inline, :logo-color, :collapse, :namespaced
 ```
 
+`bun run examples` runs `clean:examples` first, which deletes the whole committed `examples/` directory before regenerating it, so a target that fails mid-run leaves you with a partially deleted `examples/`. It then runs all five jsdoc targets, four into `examples/` and `namespaced` into `.test/`. Prefer a single `examples:<target>` unless you really need all of them.
+
 `bun run lint` currently fails on pre-existing errors in `src/utils/handlebarsHelper.js`. Run it before your change so you don't attribute those to yourself.
 
-Publishing: `publish:public` (npmjs), `publish:private` (needs `$PRIVATE_REGISTRY`), `publish:all`. `.npmrc.local` is gitignored for registry tokens.
+Publishing: `publish:public` (npmjs), `publish:private`, `publish:all`. `publish:private` guards on `$PRIVATE_REGISTRY` being set and fails if it is not; keep that guard, because `npm publish --registry=` with an empty value only warns and then falls back to the registry in `.npmrc` (npmjs.org), which would publish this unscoped package publicly. `.npmrc.local` is gitignored for registry tokens.
 
 ## Testing
 
@@ -56,7 +58,7 @@ Handlebars naming: `processTemplateName` maps `src/tmpl/group/_partial.hbs` to `
 
 `src/publish.js` is the entry point and delegates to three phases in `src/utils/template.js`:
 
-1. **configure** - patches the JSDoc 4 database, merges user `templates` options over defaults, resolves output paths.
+1. **configure** - patches the JSDoc 4 database, stores the raw data and tutorials, resolves output paths. Note that the user's `templates` options are *not* merged here: `exports.options` is built by a top-level `Object.assign` that runs when `template.js` is first required, so option resolution happens at module load, before `configure()`.
 2. **postProcess** (`postProcessor.js`) - registration order matters and is fixed: readme (reserves `index.html`), modules (rewrites longnames of exported members), globals, doclets, sources, tutorials, lists. Then `process()` runs two enrichment loops over every doclet: the first computes display fields via `docletHelper.js`, the second computes `symbols` and `showAccessFilter` (it needs every doclet already registered so cross-references resolve). Finally `buildNavbar()`.
 3. **publish** - copies static files, renders every page-kind doclet through `handlebarsHelper.render()`, writes HTML, then `lunrHelper.writeFilesSync()`.
 
@@ -74,7 +76,7 @@ Adding or changing a template option touches three places: the defaults object i
 
 ## Conventions
 
-- Style is `neostandard` (no semicolons, 2 spaces, single quotes) with `no-console` and `space-before-function-paren` off. `eslint.config.js` ignores `template/`, `examples/`, `test-src/`, `.test/` and `src/static/`.
+- Style is `neostandard` (no semicolons, 2 spaces, single quotes) with `no-console` and `space-before-function-paren` off. `eslint.config.js` ignores `template/`, `examples/`, `test-src/`, `.test/` and `src/static/`, which leaves 8 linted files: `Gruntfile.js`, `eslint.config.js`, `src/publish.js` and the 5 modules in `src/utils/`.
 - `src/` is heavily JSDoc-annotated on purpose: the template's own source doubles as example documentation. Keep module-level `@summary` blocks and `.hbs` header comments accurate when you change behavior.
-- Do not bump `version` in `package.json` unless asked. Releases with user-visible changes get a section in the README changelog (kept up to 0.4.0; the dependency-bump releases after it were not logged there).
+- Do not bump `version` in `package.json` unless asked. Releases with user-visible changes get a section in the README changelog, which is current up to 0.8.0.
 - Generated pages load Phosphor Icons and Google Fonts from CDNs, so fully offline docs lose icons and the custom font even though search works offline.

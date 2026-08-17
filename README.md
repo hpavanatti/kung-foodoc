@@ -286,6 +286,29 @@ The template source code in `src/` is heavily documented and can serve as exampl
 
 All releases prior to 1.0.0 are considered pre-release, i.e. I'm not finished changing stuff yet so anything can happen ;)
 
+### 0.8.0
+
+- Moved `grunt` and the `grunt-contrib-*` plugins from `dependencies` to `devDependencies`, so installing the template no longer pulls in the build toolchain.
+- Removed `@babel/eslint-parser` and `@babel/preset-env`; ESLint's default parser covers the project's syntax.
+- Updated dayjs to 1.11.22, grunt to 1.6.3, sanitize-html to 2.17.7 and eslint to 9.39.5.
+- Note that sanitize-html 2.17.6+ requires Node >= 22.12.0.
+- `publish:private` now fails when `$PRIVATE_REGISTRY` is unset instead of falling back to the public registry.
+
+### 0.7.0
+
+- Updated sanitize-html to 2.17.5.
+
+### 0.6.0
+
+- Migrated dependency management to bun; `package-lock.json` replaced by `bun.lock`.
+- Added `publish:public`, `publish:private` and `publish:all` scripts.
+- Removed unused `eslint-plugin-import-x` and its `import-x/no-unresolved` rule.
+- Updated dayjs to 1.11.21 and the Babel lint packages to 7.29.7.
+
+### 0.5.0
+
+- Updated grunt to 1.6.2, sanitize-html to 2.17.4 and `@babel/preset-env` to 7.29.5.
+
 ### 0.4.0
 
 - Removed unused `disablePackagePath` template option.
