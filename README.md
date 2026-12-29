@@ -101,7 +101,7 @@ FooDoc ships with a `conf.json` file in the template/ directory. It is just a re
 
 ### Options
 
-The values shown are the defaults used when an option is missing from your configuration. The shipped `conf.json` sets a different value for `showAccessFilter` (`false`) and `systemSummary`.
+The values shown are the defaults used when an option is missing from your configuration. The shipped `conf.json` sets a different value for `showAccessFilter` (`false`) and `systemSummary`. To keep an option whose default is `null`, leave it out: JSDoc fails to load a configuration file that contains `null` values.
 
 - **systemName - `"FooDoc"`**
   The name of the system being documented. This value is used to generate the *home* link in the navbar and the page title for the generated README page.

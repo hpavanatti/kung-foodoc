@@ -2,6 +2,10 @@
 
 All releases prior to 1.0.0 are considered pre-release, i.e. I'm not finished changing stuff yet so anything can happen ;)
 
+## 0.9.1
+
+- Fixed the shipped `conf.json`, which JSDoc failed to load because of its `null` values.
+
 ## 0.9.0
 
 - Fixed pressing Enter in the search box, which reloaded the page instead of showing the results.

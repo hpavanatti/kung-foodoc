@@ -101,7 +101,9 @@
 					<div class="controls-bar d-flex align-items-center justify-content-between bg-light rounded px-3 py-2 mb-3">
 					</div>
 		<section class="readme-section">
-			<article><h1>Kung FooDoc</h1>
+			<article><h1 align="center">
+  <img src=".github/assets/kung-foodoc.png" alt="Kung FooDoc — A template for JSDoc 4" width="100%" align="middle">
+</h1>
 <p>A <a href="https://getbootstrap.com/">Bootstrap 5</a> and <a href="http://handlebarsjs.com/">Handlebars</a> based template for <a href="https://jsdoc.app/">JSDoc 4</a>.</p>
 <p>Fork of <a href="https://github.com/steveush/foodoc">FooDoc</a> by Steve Usher, inspired by <a href="https://github.com/docstrap/docstrap">DocStrap</a>. The main differences from the original are:</p>
 <ul>
@@ -178,7 +180,7 @@
 }
 </code></pre>
 <h3>Options</h3>
-<p>The values shown are the defaults used when an option is missing from your configuration. The shipped <code>conf.json</code> sets a different value for <code>showAccessFilter</code> (<code>false</code>) and <code>systemSummary</code>.</p>
+<p>The values shown are the defaults used when an option is missing from your configuration. The shipped <code>conf.json</code> sets a different value for <code>showAccessFilter</code> (<code>false</code>) and <code>systemSummary</code>. To keep an option whose default is <code>null</code>, leave it out: JSDoc fails to load a configuration file that contains <code>null</code> values.</p>
 <ul>
 <li>
 <p><strong>systemName - <code>&quot;FooDoc&quot;</code></strong><br>
