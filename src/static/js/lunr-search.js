@@ -122,7 +122,8 @@
 		 * @summary The search input found in the lunr-search-navbar.tmpl.
 		 * @type {jQuery}
 		 */
-		this.$input = $('#lunr-search-input').on('keyup', {self: this}, this.onKeyup);
+		this.$input = $('#lunr-search-input');
+		this.$input.closest('form').on('submit', {self: this}, this.onSubmit);
 		/**
 		 * @summary The search button found in the lunr-search-navbar.tmpl.
 		 * @type {jQuery}
@@ -187,7 +188,7 @@
 	};
 
 	/**
-	 * @summary Performs the search against the database and appends the results to the modal body, this is only called from the `keyup` and `click` listeners of the search input and button respectively.
+	 * @summary Performs the search against the database and appends the results to the modal body, this is only called from the `submit` and `click` listeners of the search form and button respectively.
 	 * @param {string} query - The query to perform against the lunr database.
 	 * @returns {jQuery.Promise} If `resolved` the search completed successfully and the results have been displayed.
 	 *
@@ -235,12 +236,11 @@
 	};
 
 	/**
-	 * @summary Listens to the keyup event on the .$input element and triggers a search if the user hits the Enter key.
-	 * @param e - The jQuery keyup event object.
+	 * @summary Handles the submit event of the form containing the .$input element, i.e. the user hitting the Enter key, and triggers a search.
+	 * @param e - The jQuery submit event object.
 	 * @ignore
 	 */
-	LunrSearch.prototype.onKeyup = function(e){
-		if (e.keyCode !== 13) return;
+	LunrSearch.prototype.onSubmit = function(e){
 		e.preventDefault();
 		e.data.self.start(e.data.self.$input.val());
 	};

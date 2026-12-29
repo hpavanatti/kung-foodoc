@@ -54,7 +54,7 @@
   // ── ESLint ─────────────────────────────────────────────────────────
   "eslint.format.enable": true,
   // ── JavaScript ─────────────────────────────────────────────────────
-  "javascript.updateImportsOnFileMove.enabled": "always",
+  "js/ts.updateImportsOnFileMove.enabled": "always",
   // ── Debug ──────────────────────────────────────────────────────────
   "debug.focusWindowOnBreak": false,
   // ── Terminal ───────────────────────────────────────────────────────

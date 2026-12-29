@@ -61,30 +61,39 @@
 		<section class="readme-section">
 			<article><h1>Kung FooDoc</h1>
 <p>A <a href="https://getbootstrap.com/">Bootstrap 5</a> and <a href="http://handlebarsjs.com/">Handlebars</a> based template for <a href="https://jsdoc.app/">JSDoc 4</a>.</p>
-<p>Fork of <a href="https://github.com/steveush/foodoc">FooDoc</a> by Steve Usher, inspired by <a href="https://github.com/docstrap/docstrap">DocStrap</a>.</p>
+<p>Fork of <a href="https://github.com/steveush/foodoc">FooDoc</a> by Steve Usher, inspired by <a href="https://github.com/docstrap/docstrap">DocStrap</a>. The main differences from the original are:</p>
+<ul>
+<li>JSDoc 4 support (the original targets JSDoc 3).</li>
+<li>Bootstrap 5 instead of Bootstrap 3, with <a href="https://phosphoricons.com/">Phosphor Icons</a>.</li>
+<li>lunr 2 for the search index.</li>
+<li>Theming through CSS custom properties (<code>--fd-*</code>).</li>
+</ul>
 <h2>Features</h2>
 <ul>
-<li>Right side Table of Contents which auto hides on pages it's not required on.</li>
-<li>Basic themeing is supported through the <code>systemColor</code> option and if required further customizations can be supplied using the <code>stylesheets</code> and <code>scripts</code> options.</li>
-<li>Integrated offline search across all doclets and there members (excludes source files).</li>
-<li>Syntax highlighting using <a href="https://github.com/PrismJS/prism">Prism</a> .</li>
-<li>Breadcrumbs on every page for easy navigation.</li>
+<li>Right side Table of Contents which auto hides on pages where it's not required.</li>
+<li>Basic theming is supported through the <code>systemColor</code> option and if required further customizations can be supplied using the <code>stylesheets</code> and <code>scripts</code> options.</li>
+<li>Integrated search that also works offline, covering every page except source files, plus the individual members, methods and type definitions of classes and namespaces.</li>
+<li>Syntax highlighting using <a href="https://github.com/PrismJS/prism">Prism</a>.</li>
+<li>Breadcrumbs for easy navigation on every page except the home page and source files.</li>
 <li>Handlebars template engine using precompiled templates to generate documentation.</li>
 <li>Extended tutorial configuration through the standard <code>.json</code> file approach supported by JSDoc allowing you to supply a structure as well as title and summary info for tutorials.</li>
 <li>Configurable navbar links including support for larger systems by switching to list pages with the <code>inlineNav</code> option instead of the usual drop downs.</li>
 <li>Responsive design, the generated documentation works across both desktop and mobile devices thanks to Bootstrap 5.</li>
 <li>Makes use of the JSDoc <code>@summary</code> tag where appropriate, this tag now also supports markdown syntax.</li>
 </ul>
+<p><strong>NOTE:</strong> The generated pages load Phosphor Icons and the PT Mono font from CDNs, so without an internet connection the search still works but the icons and the custom font are missing.</p>
 <h3>What it looks like</h3>
-<p>As this started off as a DocStrap modification I've used it's <code>fixtures</code> code to generate the sample documentation so you can compare the differences between the two.</p>
-<p><strong>NOTE:</strong> The <code>fixtures</code> code doesn't make use of the <code>@summary</code> tag when describing it's members so it may look a little sparse.</p>
+<p>As this started off as a DocStrap modification I've used its <code>fixtures</code> code to generate the sample documentation so you can compare the differences between the two.</p>
+<p><strong>NOTE:</strong> The <code>fixtures</code> code doesn't make use of the <code>@summary</code> tag when describing its members so it may look a little sparse.</p>
+<p>The generated samples are in the repository. Clone it and open the <code>index.html</code> of each folder in a browser:</p>
 <ul>
-<li><a href="../default/index.html">The default template options</a></li>
-<li><a href="../inline/index.html">The template with the <code>inlineNav</code> option set to <code>true</code></a></li>
-<li><a href="../logo-color/index.html">The template using the <code>systemLogo</code> and <code>systemColor</code> options</a></li>
-<li><a href="../collapse/index.html">The template with the <code>collapseSymbols</code> option set to <code>false</code></a></li>
+<li><a href="https://github.com/hpavanatti/kung-foodoc/tree/master/examples/default">The default template options</a></li>
+<li><a href="https://github.com/hpavanatti/kung-foodoc/tree/master/examples/inline">The template with the <code>inlineNav</code> option set to <code>true</code></a></li>
+<li><a href="https://github.com/hpavanatti/kung-foodoc/tree/master/examples/logo-color">The template using the <code>systemLogo</code> and <code>systemColor</code> options</a></li>
+<li><a href="https://github.com/hpavanatti/kung-foodoc/tree/master/examples/collapse">The template with the <code>collapseSymbols</code> option set to <code>false</code></a></li>
 </ul>
 <h2>I want it! How do I get it?</h2>
+<p>Requires Node.js 22.12.0 or later.</p>
 <p>If you manage your own version of jsdoc:</p>
 <pre class="prettyprint source lang-bash"><code>npm install kung-foodoc
 </code></pre>
@@ -127,18 +136,19 @@
 }
 </code></pre>
 <h3>Options</h3>
+<p>The values shown are the defaults used when an option is missing from your configuration. The shipped <code>conf.json</code> sets a different value for <code>showAccessFilter</code> (<code>false</code>) and <code>systemSummary</code>.</p>
 <ul>
 <li>
 <p><strong>systemName - <code>&quot;FooDoc&quot;</code></strong><br>
 The name of the system being documented. This value is used to generate the <em>home</em> link in the navbar and the page title for the generated README page.</p>
 </li>
 <li>
-<p><strong>systemSummary - <code>&quot;A Bootstrap and Handlebars based JSDoc3 template.&quot;</code></strong><br>
+<p><strong>systemSummary - <code>&quot;A Bootstrap and Handlebars based template for JSDoc3.&quot;</code></strong><br>
 The short summary description of the system being documented. This is used as part of the page title for the generated README page.</p>
 </li>
 <li>
 <p><strong>systemLogo - <code>&quot;&quot;</code></strong><br>
-A small 40x40 pixel image to used in the navbar along with the <code>systemName</code> to create the <em>home</em> link.</p>
+A small 40x40 pixel image to use in the navbar along with the <code>systemName</code> to create the <em>home</em> link.</p>
 </li>
 <li>
 <p><strong>systemColor - <code>&quot;&quot;</code></strong><br>
@@ -209,7 +219,8 @@ When <code>true</code>, a checkbox list is displayed allowing the user to toggle
 </li>
 <li>
 <p><strong>analytics - <code>null</code></strong><br>
-Adds a <a href="http://www.google.com/analytics">Google Analytics</a> code block to the template output<br>
+<strong>Obsolete:</strong> this only supports Universal Analytics (<code>UA-</code> ids), which Google shut down in 2023. Google Analytics 4 is not supported; use the <code>scripts</code> option to load your own snippet.</p>
+<p>Adds a <a href="http://www.google.com/analytics">Google Analytics</a> code block to the template output<br>
 <em>e.g.</em> <code>&quot;analytics&quot;:{&quot;ua&quot;:&quot;UA-XXXXX-XXX&quot;, &quot;domain&quot;:&quot;XXXX&quot;}</code></p>
 <ul>
 <li><strong>ua</strong> The google agent (see Google Analytics help for details)</li>
@@ -218,7 +229,7 @@ Adds a <a href="http://www.google.com/analytics">Google Analytics</a> code block
 </li>
 <li>
 <p><strong>collapseSymbols - <code>true</code></strong><br>
-When <code>true</code>, symbols in generated pages (methods, members, type definitions, etc.) are collapsed so only there title and summary are visible. You can then click on them to reveal more detailed information.</p>
+When <code>true</code>, symbols in generated pages (methods, members, type definitions, etc.) are collapsed so only their title and summary are visible. You can then click on them to reveal more detailed information.</p>
 </li>
 <li>
 <p><strong>methodHeadingReturns - <code>true</code></strong><br>
@@ -226,7 +237,7 @@ When <code>true</code>, method headings will contain the return type if one exis
 </li>
 <li>
 <p><strong>sort - <code>&quot;linenum, longname, version, since&quot;</code></strong><br>
-Specifies the sort order of the symbols on a page. They will still be grouped under there own headings (Classes, Members, Methods, etc.) but within these groups they are sorted using the supplied value. By default this sorts symbols first by where they were found in the original source code, then by there longname, then by there version and lastly by there since tag.</p>
+Specifies the sort order of the symbols on a page. They will still be grouped under their own headings (Classes, Members, Methods, etc.) but within these groups they are sorted using the supplied value. By default this sorts symbols first by where they were found in the original source code, then by their longname, then by their version and lastly by their since tag.</p>
 </li>
 <li>
 <p><strong>search - <code>true</code></strong><br>
@@ -284,24 +295,36 @@ A boolean value indicating whether or not to generate the Table of Contents for 
 </code></pre>
 <ul>
 <li>
-<p>Or when using an <code>@example</code> tag in your comments you can add a custom inner tag <code>{@lang languageName}</code> where <code>languageName</code> is one of the default languages supported by Prism (Markup, CSS, C-Like and JavaScript languages are supported by default). You can add this tag anywhere within an <code>@example</code> tags body but keep in mind that there is no white-space processing performed when it is removed prior to rendering.</p>
+<p>Or when using an <code>@example</code> tag in your comments you can add a custom inner tag <code>{@lang languageName}</code> where <code>languageName</code> is one of the default languages supported by Prism (Markup, CSS, C-Like and JavaScript languages are supported by default). You can add this tag anywhere within the body of an <code>@example</code> tag but keep in mind that there is no white-space processing performed when it is removed prior to rendering.</p>
 <pre class="prettyprint source lang-javascript"><code>/**
  * @example {@lang html}&lt;html>&lt;/html>
  */
 </code></pre>
 </li>
 </ul>
-<p>If you need to use a language provided by a Prism plugin you will need to fork the template and add in the specific language yourself. Take a look at the <a href="http://prismjs.com/index.html#languages-list">Prism documentation</a> to see a full list of all 119 supported languages.</p>
+<p>If you need to use a language provided by a Prism plugin you will need to fork the template and add in the specific language yourself. Take a look at the <a href="https://prismjs.com/#supported-languages">Prism documentation</a> to see the full list of supported languages.</p>
+<h3>Example tags</h3>
+<p>Besides <code>{@lang}</code>, two other inner tags are supported in the body of an <code>@example</code> tag:</p>
+<ul>
+<li><strong><code>{@caption text}</code></strong> shows a description above the code. It must be the first thing in the example and supports markdown. The standard <code>&lt;caption&gt;</code> element also works.</li>
+<li><strong><code>{@run true}</code></strong> adds a <em>Run</em> button that executes the example in the page and prints its <code>console</code> output below it. It only works for JavaScript examples, and the button appears whatever the value is.</li>
+</ul>
+<pre class="prettyprint source lang-javascript"><code>/**
+ * @example {@caption Adds **two** numbers.}{@run true}
+ * console.log(1 + 2);
+ */
+</code></pre>
 <h2>FAQ</h2>
+<p>The answers in this section were written by Steve Usher for the original FooDoc.</p>
 <h3>Why another template?</h3>
 <p>Over the years I have tried quite a few templates available for JSDoc and none of them produced a look I was quite happy with. Some got close like DocStrap, but I still wasn't quite satisfied so I did what all developers do eventually, roll their own. I really liked the clean look of the Bootstrap documentation so I used it as base for the layout and styling for this template.</p>
 <h3>Why Handlebars?</h3>
-<p>Personal preference really, Underscore templates work great but due to there ability to have basically any JavaScript in them I've noticed a lot logic which should be handled elsewhere creep into them overtime. It's simply easier to hack it into the template than find where it should be implemented as part of the post processing.</p>
+<p>Personal preference really, Underscore templates work great but due to their ability to have basically any JavaScript in them I've noticed a lot of logic which should be handled elsewhere creep into them over time. It's simply easier to hack it into the template than find where it should be implemented as part of the post processing.</p>
 <h3>What's different from DocStrap's search?</h3>
-<p>The <a href="http://lunrjs.com/">lunr</a> search implementation in DocStrap performs all the indexing in the browser using a hidden iframe, this was done to allow the search to work offline when viewing the documentation via the <code>file://</code> protocol. It does however have the drawback of loading and then indexing what could potentially be a large numbers of documents, on every page load.</p>
+<p>The <a href="http://lunrjs.com/">lunr</a> search implementation in DocStrap performs all the indexing in the browser using a hidden iframe, this was done to allow the search to work offline when viewing the documentation via the <code>file://</code> protocol. It does however have the drawback of loading and then indexing what could potentially be a large number of documents, on every page load.</p>
 <p>While this works I took a different approach and decided to generate the search index and store as part of the documentation process and output the results in two files <code>lunr-data.json</code> and <code>lunr-data.js</code>. These two files are then consumed by the search component when required. The <code>lunr-data.json</code> file is fetched via ajax request if the documentation is served via <code>http://</code> or <code>https://</code> protocols while the <code>lunr-data.js</code> file is simply included into the page when using the <code>file://</code> protocol as you can't perform ajax requests. This ultimately provides us with two primary benefits over DocStrap's implementation:</p>
 <ol>
-<li>All indexing of documents is performed only once, when the documentation itself is generated. Due to creating the index directly from the JSDoc doclets it contains more detailed information, including information on members, methods and type definitions, leading to better search results where you can click on a method name and be taken directly to it's documentation.</li>
+<li>All indexing of documents is performed only once, when the documentation itself is generated. Due to creating the index directly from the JSDoc doclets it contains more detailed information, including information on the members, methods and type definitions of classes and namespaces, leading to better search results where you can click on a method name and be taken directly to its documentation.</li>
 <li>The index and store information is only loaded into the page when a user performs a search, this greatly improves load speeds.</li>
 </ol>
 <p>The following shows the lunr index fields implemented by this template:</p>
@@ -352,39 +375,7 @@ This is the full text of the main content section of the generated HTML for the 
 <li><strong><code>src/static/js/</code></strong> - Frontend components (TOC, search, access filter, symbols, examples) are documented with JSDoc.</li>
 </ul>
 <h2>Changelog</h2>
-<p>All releases prior to 1.0.0 are considered pre-release, i.e. I'm not finished changing stuff yet so anything can happen ;)</p>
-<h3>0.4.0</h3>
-<ul>
-<li>Removed unused <code>disablePackagePath</code> template option.</li>
-<li>Fixed <code>outputSourcePath</code> default documented as <code>true</code> when code default was <code>false</code>.</li>
-<li>Documented previously undocumented <code>sourceRootPath</code> template option.</li>
-<li>Audited all 26 template options for correct usage and documentation.</li>
-</ul>
-<h3>0.3.0</h3>
-<ul>
-<li>Refactored <code>tag/_details.hbs</code> from 251 lines to 24 using new detail-row Handlebars helpers.</li>
-<li>Refactored <code>site/_layout.hbs</code> secondary symbol sections from 9 repetitive blocks to a single <code>{{#each (symbol-kinds)}}</code> loop.</li>
-<li>Refactored <code>access-filter.js</code> from 4 duplicate methods to a single parameterized <code>_setAccess()</code> factory.</li>
-<li>Added comprehensive JSDoc documentation to all 5 <code>src/utils/</code> modules (template, docletHelper, postProcessor, handlebarsHelper, lunrHelper).</li>
-<li>Added block comments to all 12 <code>.hbs</code> templates explaining their role, overridable blocks, and data flow.</li>
-<li>Documented <code>publish.js</code> entry point and frontend JS components.</li>
-<li>Net reduction of ~300 lines of template source code with no functional changes.</li>
-</ul>
-<h3>0.2.0</h3>
-<ul>
-<li>Migrated from JSDoc 3 to JSDoc 4.0.5.</li>
-<li>Migrated from Bootstrap 3 to Bootstrap 5.3.8.</li>
-<li>Replaced Bootstrap Icons with <a href="https://phosphoricons.com/">Phosphor Icons</a> via CDN.</li>
-<li>Replaced moment.js (deprecated) with dayjs.</li>
-<li>Replaced TaffyDB compatibility layer for JSDoc 4's @jsdoc/salty.</li>
-<li>Replaced grunt-jsdoc with a custom Grunt task for JSDoc 4 support.</li>
-<li>Updated lunr from 1.x to 2.x (immutable index built at generation time).</li>
-<li>Updated cheerio, sanitize-html, handlebars, prismjs, jQuery, and all Grunt plugins.</li>
-<li>Removed <code>extend</code> and <code>moment</code> dependencies in favor of native alternatives.</li>
-<li>Introduced CSS custom properties (<code>--fd-*</code>) for theming; <code>systemColor</code> now sets a single variable.</li>
-<li>Improved access filter with visual feedback (checked/unchecked states, empty state messages).</li>
-<li>Resolved all critical and high security vulnerabilities.</li>
-</ul></article>
+<p>See <a href="https://github.com/hpavanatti/kung-foodoc/blob/master/CHANGELOG.md">CHANGELOG.md</a>.</p></article>
 		</section>
 			</div>
 				<div class="col-md-3 side-content">
@@ -394,7 +385,7 @@ This is the full text of the main content section of the generated HTML for the 
 	</div>
 	<footer>
 				<div class="copyright">FooDoc Copyright © 2016 The contributors to the JSDoc3 and FooDoc projects.</div>
-			<div class="generated-by">Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.5</a> on 1st Apr 2026 using the <a href="https://github.com/steveush/foodoc">FooDoc template</a>.</div>
+			<div class="generated-by">Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.5</a> on 29th Dec 2026 using the <a href="https://github.com/steveush/foodoc">FooDoc template</a>.</div>
 	</footer>
 	<script src="js/jquery.min.js"></script>
 	<script src="js/bootstrap.bundle.min.js"></script>

@@ -92,7 +92,7 @@ const parseBody = function (html) {
  * @param {string} [html] - The rendered HTML page (body text is extracted via Cheerio).
  */
 const add = exports.add = function (doclet, html) {
-  const id = helper.longnameToUrl[doclet.longname]
+  const id = doclet.kind === 'tutorial' ? helper.tutorialToUrl(doclet.longname) : helper.longnameToUrl[doclet.longname]
   const doc = {
     id,
     kind: doclet.kind,

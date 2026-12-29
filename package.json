@@ -1,6 +1,6 @@
 {
   "name": "kung-foodoc",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "description": "A Bootstrap 5 and Handlebars based JSDoc 4 template.",
   "license": "GPL-3.0",
   "author": "hpavanatti",
@@ -26,7 +26,8 @@
   "main": "./template/publish.js",
   "files": [
     "template/",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "grunt template",
@@ -44,26 +45,26 @@
   },
   "dependencies": {
     "cheerio": "1.2.0",
-    "dayjs": "1.11.22",
-    "glob": "13.0.6",
-    "handlebars": "4.7.9",
+    "dayjs": "1.11.23",
+    "glob": "15.0.20",
+    "handlebars": "4.7.10",
     "handlebars-layouts": "3.1.4",
     "jsdoc": "4.0.5",
     "lunr": "2.3.9",
-    "sanitize-html": "2.17.7"
+    "sanitize-html": "2.19.0"
   },
   "devDependencies": {
-    "bootstrap": "5.3.8",
+    "bootstrap": "5.3.9",
     "clipboard": "2.0.11",
-    "eslint": "9.39.5",
+    "eslint": "10.17.0",
     "grunt": "1.6.3",
     "grunt-contrib-clean": "2.0.1",
     "grunt-contrib-copy": "1.0.0",
     "grunt-contrib-cssmin": "5.0.0",
     "grunt-contrib-handlebars": "3.0.0",
     "grunt-contrib-uglify": "5.2.2",
-    "jquery": "4.0.0",
-    "neostandard": "0.13.0",
+    "jquery": "4.1.0",
+    "neostandard": "0.14.2",
     "prismjs": "1.30.0"
   }
 }

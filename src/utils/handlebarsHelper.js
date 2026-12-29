@@ -150,18 +150,18 @@ handlebars.registerHelper('param-attribs', function (param) {
 handlebars.registerHelper('callout', function (title, classes, options) {
   title = typeof title === 'string' ? title : ''
   classes = typeof classes === 'string' ? classes : 'callout-default'
-  var iconMap = {
-    'Description': 'ph-text-align-left',
-    'Parameters': 'ph-sliders',
-    'Returns': 'ph-arrow-bend-up-right',
-    'Throws': 'ph-warning',
-    'Fires': 'ph-lightning',
-    'Requires': 'ph-link',
-    'Examples': 'ph-code',
-    'Details': 'ph-info',
-    'Properties': 'ph-list-dashes'
+  const iconMap = {
+    Description: 'ph-text-align-left',
+    Parameters: 'ph-sliders',
+    Returns: 'ph-arrow-bend-up-right',
+    Throws: 'ph-warning',
+    Fires: 'ph-lightning',
+    Requires: 'ph-link',
+    Examples: 'ph-code',
+    Details: 'ph-info',
+    Properties: 'ph-list-dashes'
   }
-  var icon = iconMap[title] ? '<i class="ph ' + iconMap[title] + '"></i> ' : ''
+  const icon = iconMap[title] ? '<i class="ph ' + iconMap[title] + '"></i> ' : ''
   let result = '<div class="callout ' + classes + '">'
   result += '<h5>' + icon + title + '</h5>'
   result += options.fn(this)
@@ -261,7 +261,7 @@ handlebars.registerHelper('detail-text-list', function (items, label) {
 
 handlebars.registerHelper('detail-source', function (hasSource, opts, source, sourcelink) {
   if (!hasSource) return ''
-  var content = opts && opts.outputSourceFiles ? sourcelink : handlebars.Utils.escapeExpression(source)
+  const content = opts && opts.outputSourceFiles ? sourcelink : handlebars.Utils.escapeExpression(source)
   return new handlebars.SafeString(
     detailRow('Source', '<p class="form-control-plaintext">' + content + '</p>')
   )
@@ -279,7 +279,7 @@ handlebars.registerHelper('detail-source', function (hasSource, opts, source, so
  * Ordered mapping of symbol kinds to their Phosphor icon class and display title.
  * The order here determines the section order on every documentation page.
  */
-var SYMBOL_KINDS = [
+const SYMBOL_KINDS = [
   { key: 'module', icon: 'ph-package', title: 'Modules' },
   { key: 'class', icon: 'ph-cube', title: 'Classes' },
   { key: 'mixin', icon: 'ph-intersect', title: 'Mixins' },

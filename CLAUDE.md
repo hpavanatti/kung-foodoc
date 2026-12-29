@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-`kung-foodoc` is a JSDoc 4 template (Bootstrap 5 + Handlebars), a fork of [steveush/foodoc](https://github.com/steveush/foodoc). It is not an application: JSDoc loads `template/publish.js` and calls `exports.publish()` after parsing the user's source files. The `files` field limits the npm package to `template/` (plus the `README.md`, `LICENSE` and `package.json` npm always includes).
+`kung-foodoc` is a JSDoc 4 template (Bootstrap 5 + Handlebars), a fork of [steveush/foodoc](https://github.com/steveush/foodoc). It is not an application: JSDoc loads `template/publish.js` and calls `exports.publish()` after parsing the user's source files. The `files` field limits the npm package to `template/` and `CHANGELOG.md` (plus the `README.md`, `LICENSE` and `package.json` npm always includes).
 
 Package manager is bun (`bun.lock` is the committed lockfile).
 
@@ -19,8 +19,6 @@ bun run examples:default # single target; also :inline, :logo-color, :collapse, 
 ```
 
 `bun run examples` runs `clean:examples` first, which deletes the whole committed `examples/` directory before regenerating it, so a target that fails mid-run leaves you with a partially deleted `examples/`. It then runs all five jsdoc targets, four into `examples/` and `namespaced` into `.test/`. Prefer a single `examples:<target>` unless you really need all of them.
-
-`bun run lint` currently fails on pre-existing errors in `src/utils/handlebarsHelper.js`. Run it before your change so you don't attribute those to yourself.
 
 Publishing: `publish:public` (npmjs), `publish:private`, `publish:all`. `publish:private` guards on `$PRIVATE_REGISTRY` being set and fails if it is not; keep that guard, because `npm publish --registry=` with an empty value only warns and then falls back to the registry in `.npmrc` (npmjs.org), which would publish this unscoped package publicly. `.npmrc.local` is gitignored for registry tokens.
 
@@ -78,5 +76,5 @@ Adding or changing a template option touches three places: the defaults object i
 
 - Style is `neostandard` (no semicolons, 2 spaces, single quotes) with `no-console` and `space-before-function-paren` off. `eslint.config.js` ignores `template/`, `examples/`, `test-src/`, `.test/` and `src/static/`, which leaves 8 linted files: `Gruntfile.js`, `eslint.config.js`, `src/publish.js` and the 5 modules in `src/utils/`.
 - `src/` is heavily JSDoc-annotated on purpose: the template's own source doubles as example documentation. Keep module-level `@summary` blocks and `.hbs` header comments accurate when you change behavior.
-- Do not bump `version` in `package.json` unless asked. Releases with user-visible changes get a section in the README changelog, which is current up to 0.8.0.
+- Do not bump `version` in `package.json` unless asked. Releases with user-visible changes get a section in `CHANGELOG.md`.
 - Generated pages load Phosphor Icons and Google Fonts from CDNs, so fully offline docs lose icons and the custom font even though search works offline.
